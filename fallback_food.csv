@@ -39,16 +39,6 @@ Goa,Bean Me Up,4.5,450
 Goa,Chelsea Beach Shack,4.4,441
 Goa,La Selle Restaurant Bar & Cafe,4.6,460
 Goa,GOAN ZAIKA family restaurant,4.8,480
-Abohar,Hotel Royal Lifestyle,4.6,1840
-Abohar,Celebration's Resort,4.4,1761
-Abohar,Shree Guru Nanak Tiffin Service - Best Tiffin Service in Abohar,5.0,2000
-Abohar,Alpha Bar & Family Restaurant,3.9,1560
-Abohar,Bharavan Da Dhaba,4.1,1640
-Abohar,BONFIRE N GRILLS ( ਬੋਨਫਾਇਰ ਐਨ ਗ੍ਰਿਲਸ ),4.2,1680
-Abohar,Bhole da dhaba,4.5,1800
-Abohar,"The Oberoi Amarvilas, Agra",4.7,1880
-Abohar,Mahadev Sweets and Hotel & Restaurent,4.2,1680
-Abohar,Best Hotel,4.0,1600
 Adoni,Vimala Regency,4.2,1680
 Adoni,Rajshri Hotelires pvt ltd,4.2,1680
 Adoni,Five star chicken,4.2,1680
@@ -57,16 +47,6 @@ Adoni,Srinivasa veg restaurant lodge and Travels,3.6,1440
 Adoni,Bheemas Regency,3.7,1480
 Adoni,Hotel Chekuri Residency,4.2,1680
 Agar Malwa,Indian Accent,4.7,1880
-Agartala,"Polo Hotel, Agartala",4.6,1840
-Agartala,1&Only Restaurant & Cafe,4.8,1920
-Agartala,Bangla Bhoj,4.4,1761
-Agartala,Eatopia Zannat Restaurant And Banquet- Best Restaurant in Agartala Tripura,4.1,1640
-Agartala,HML Roof Top Restaurant,4.1,1640
-Agartala,The Social Klub,4.4,1761
-Agartala,THE PARKLINE CLASSIC,4.5,1800
-Agartala,Aurum Boutique Lounge,3.9,1560
-Agartala,NOAH SPIRE Boutique Hotel,4.5,1800
-Agartala,The Elite,4.7,1880
 Agatti,"Coral Burst Resort- Best resort in Agatti island, Lakshadweep",4.7,1880
 Agatti,Sea Shells Beach Resort Agatti,4.7,1880
 Agatti,White Pearl Beach Resort Agatti,4.7,1880
@@ -1838,7 +1818,6 @@ Hajipur,THE RED FOX,4.0,1600
 Hajipur,Hotel Laxmi Vilas Palace,4.1,1640
 Hajipur,House of Ming,4.0,1600
 Hajipur,"Taj City Centre, Patna",4.6,1840
-Haldwani,The Sitting Elephant - A Rooftop Restaurant Overlooking River Ganga,4.7,1880
 Halebidu,ITIHAKALA RESTAURANT (Pure Veg) HALEBIDU / BELUR,4.5,1800
 Halebidu,Global Village Luxury Resort,4.5,1800
 Halebidu,Nag refreshment and kaapikatte halebeedu,4.9,1961
@@ -3492,7 +3471,6 @@ Nahan,grand view resort,4.3,1720
 Nahan,StayVista at Cedar Haven,4.7,1880
 Nahan,Green Acres Homestay,4.9,1961
 Naharlagun,Sky Hilton Banquet and Restaurant ( Banquet hall Lucknow ),4.2,1680
-Nainital,Café LakeSide,4.5,1800
 Nalanda,Hotel Annapurna The Luxurious,4.7,1880
 Nalanda,Hotel Bodhi Retreat By Basotel,4.5,1800
 Nalanda,Kripanidhi Retreat Rajgir,4.3,1720
@@ -5702,16 +5680,6 @@ Dwarka,Fingerlickerz Bombaywala Pav Bhaji & Vada Pav,4.1,164
 Dwarka,Chinese Food Van,3.9,156
 Dwarka,"Swamy Dosa, Dwarka",4.3,172
 Dwarka,Cafe Olives 51,4.4,176
-Adilabad,Sri Naidu Gari Kunda Biryani,4.5,450
-Adilabad,MAHARAJA FAMILY RESTAURANT AND MANDI,4.5,450
-Adilabad,"Sri Sai Mom's Kitchen Restaurant, Adilabad",3.9,390
-Adilabad,Big Bawarchi Restaurant,4.1,410
-Adilabad,Surabhi Grand Family Restaurant,3.9,390
-Adilabad,Royal Arabian Mandi Family Restaurant,4.5,450
-Adilabad,Peacock kitchen,2.9,290
-Adilabad,The Grand Rajadhani Multicuisine Family Restaurant,3.8,380
-Adilabad,High Line Cafe,4.0,400
-Adilabad,New Punjab Hindu Family restaurant,4.0,400
 Leh,Amdo Café,4.1,164
 Lucknow,The Mughal's Dastarkhwan,4.2,420
 Lucknow,Sheroes Hangout,4.6,460
@@ -5759,3 +5727,45 @@ Dehradun,Swad the taste,4.9,196
 Dehradun,The Buffet Eating Corner.,4.3,172
 Dehradun,Main Street food,4.4,176
 Dehradun,'SFC' Sethi's Food Corner Best for Vegetarians,4.4,176
+Agartala,Chatpata,4.1,410
+Agartala,HML Roof Top Restaurant,4.1,410
+Agartala,Three 81,4.6,460
+Agartala,The Social Klub,4.4,441
+Agartala,THE PARKLINE CLASSIC,4.5,450
+Agartala,BongVill,4.6,460
+Agartala,HIPPIES POINT,4.1,410
+Agartala,Chutney,4.2,420
+Agartala,Khatta Meetha,4.1,410
+Agartala,Khunti kadai,4.0,400
+Adilabad,Sri Naidu Gari Kunda Biryani,4.4,441
+Adilabad,ANNAPURNA RESTAURANT,4.7,470
+Adilabad,Big Bawarchi Restaurant,4.1,410
+Adilabad,"Sri Sai Mom's Kitchen Restaurant, Adilabad",3.9,390
+Adilabad,Caffeine and Co. (Cafe & Restaurant),4.9,491
+Adilabad,Surabhi Grand Family Restaurant,3.9,390
+Adilabad,The Grand Rajadhani Multicuisine Family Restaurant,3.8,380
+Adilabad,Devi Family Restaurant,3.7,370
+Adilabad,Tanishq Family Restaurant,3.8,380
+Adilabad,New Punjab Hindu Family restaurant,4.0,400
+Haldwani,The Royal Castle,4.8,480
+Haldwani,The Wooden Deck Cafe & Restaurant,4.6,460
+Haldwani,Himalayan Roots,4.1,410
+Haldwani,Krazy Kitchen Multi-Cuisine Restaurant,4.5,450
+Haldwani,Jungle Fiesta Restaurant - Haldwani Branch,4.2,420
+Haldwani,Marwadi Rasoi Haldwani,4.8,480
+Haldwani,CenterCourt,4.7,470
+Haldwani,Peperomia- An Urban Bistro,4.5,450
+Haldwani,The Sky Deck Hotel,4.4,441
+Haldwani,K Se Kulcha Restaurant,4.4,441
+Abohar,Bharavan Da Dhaba,4.1,410
+Abohar,Ohi Armaan Cafe,5.0,500
+Abohar,Picado,4.3,430
+Abohar,Ice Blue,4.2,420
+Abohar,7Slice,4.8,480
+Abohar,Hello food Abohar,4.1,410
+Abohar,My Food,4.4,441
+Abohar,BONFIRE N GRILLS ( ਬੋਨਫਾਇਰ ਐਨ ਗ੍ਰਿਲਸ ),4.2,420
+Abohar,Shere Punjab Dhaba,4.0,400
+Abohar,Jail Fun Cafe,4.3,430
+Nainital,Sonam Fast Food,3.7,148
+Nainital,De Bubu's Treats,4.7,188

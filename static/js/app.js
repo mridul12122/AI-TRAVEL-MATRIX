@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClock();
   initDates();
   loadCities();
-  detectCity();
+  // Automatic location detection removed - user will type manually
 });
 
 // ── Analog Clock ─────────────────────────────────────
@@ -76,14 +76,7 @@ async function loadCities() {
   } catch (e) { /* offline fallback */ }
 }
 
-// ── Auto-detect Origin ────────────────────────────────
-async function detectCity() {
-  try {
-    const res  = await fetch('/api/detect-city');
-    const data = await res.json();
-    if (data.city) document.getElementById('origin').value = data.city;
-  } catch (e) {}
-}
+// City list loaded - user can type to search from datalist
 
 // ════════════════════════════════════════════════════
 // GENERATE PLAN
@@ -268,7 +261,7 @@ function renderItinerary(d) {
     const color  = DAY_COLORS[(day-1) % DAY_COLORS.length];
     const items  = places.map(p => {
       const photosHtml = (p.photos && p.photos.length && d.online)
-        ? `<div class="photos-row">${p.photos.slice(0,3).map(u=>`<img src="${u}" class="place-photo" alt="${esc(p.name)}" onerror="this.style.display='none'">`).join('')}</div>`
+        ? `<div class="photos-row">${p.photos.slice(0,3).map(u=>`<img src="${u}" class="place-photo" alt="${esc(p.name)}" onclick="openImageModal('${u}')" onerror="this.style.display='none'">`).join('')}</div>`
         : (p.photos && p.photos.length && !d.online) ? `<p class="offline-note">📵 Images unavailable in offline mode</p>` : '';
       return `
         <div class="timeline-item">
@@ -317,12 +310,10 @@ function initMap(itinerary, coords) {
   leafletMap = L.map('itin-map', { zoomControl: true, scrollWheelZoom: true });
   leafletMap.setView(coords, 13);
 
-  const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '© <a href="https://carto.com/">CartoDB</a>',
+  const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
-    subdomains: 'abcd',
-    updateWhenZooming: false,
-    keepBuffer: 4,
+    subdomains: ['a', 'b', 'c'],
   }).addTo(leafletMap);
 
   // Auto-retry failed tiles once
@@ -405,7 +396,7 @@ function renderHotel(d) {
 function renderFood(d) {
   const cards = d.food_items.map(item => {
     const photos = (item.photos && item.photos.length && d.online)
-      ? `<div class="food-photos">${item.photos.slice(0,3).map(u=>`<img src="${u}" class="food-photo" alt="${esc(item.name)}" onerror="this.style.display='none'">`).join('')}</div>`
+      ? `<div class="food-photos">${item.photos.slice(0,3).map(u=>`<img src="${u}" class="food-photo" alt="${esc(item.name)}" onclick="openImageModal('${u}')" onerror="this.style.display='none'">`).join('')}</div>`
       : '';
     return `
       <div class="glass-card food-card">
@@ -608,4 +599,65 @@ function esc(str) {
   const d = document.createElement('div');
   d.textContent = str;
   return d.innerHTML;
+}
+
+
+// ════════════════════════════════════════════════════
+// IMAGE MODAL / LIGHTBOX
+// ════════════════════════════════════════════════════
+
+function openImageModal(imageUrl) {
+  // Create modal if doesn't exist
+  let modal = document.getElementById('image-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'image-modal';
+    modal.className = 'image-modal';
+    modal.innerHTML = `
+      <div class="image-modal-backdrop" onclick="closeImageModal()"></div>
+      <div class="image-modal-content">
+        <button class="image-modal-close" onclick="closeImageModal()">✕</button>
+        <img id="image-modal-img" src="" alt="Full size image" />
+        <div class="image-modal-loading">Loading...</div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  
+  const img = document.getElementById('image-modal-img');
+  const loading = modal.querySelector('.image-modal-loading');
+  
+  // Show loading state
+  img.style.opacity = '0';
+  loading.style.display = 'block';
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden'; // Prevent background scroll
+  
+  // Load image
+  img.onload = () => {
+    loading.style.display = 'none';
+    img.style.opacity = '1';
+  };
+  img.onerror = () => {
+    loading.textContent = '⚠️ Failed to load image';
+  };
+  img.src = imageUrl;
+  
+  // Add keyboard support
+  document.addEventListener('keydown', handleImageModalKeydown);
+}
+
+function closeImageModal() {
+  const modal = document.getElementById('image-modal');
+  if (modal) {
+    modal.style.display = 'none';
+    document.body.style.overflow = ''; // Restore scroll
+  }
+  document.removeEventListener('keydown', handleImageModalKeydown);
+}
+
+function handleImageModalKeydown(e) {
+  if (e.key === 'Escape') {
+    closeImageModal();
+  }
 }

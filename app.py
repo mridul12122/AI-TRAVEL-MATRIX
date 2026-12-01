@@ -88,6 +88,31 @@ def detect_city():
     return jsonify({"city": "Delhi"})
 
 
+@app.route('/sitemap.xml')
+def sitemap():
+    """Generate sitemap for SEO"""
+    xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ai-travel-matrix.onrender.com/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2024-12-01</lastmod>
+  </url>
+</urlset>'''
+    return app.response_class(xml, mimetype='application/xml')
+
+
+@app.route('/robots.txt')
+def robots():
+    """Generate robots.txt for SEO"""
+    txt = '''User-agent: *
+Allow: /
+
+Sitemap: https://ai-travel-matrix.onrender.com/sitemap.xml'''
+    return app.response_class(txt, mimetype='text/plain')
+
+
 @app.route('/api/plan', methods=['POST'])
 def generate_plan():
     req = request.json or {}
@@ -340,4 +365,6 @@ def export_pdf():
 
 # ─────────────────────────────────────────────────────────────
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # For Render deployment, use PORT environment variable
+    port = int(os.environ.get('PORT', 5002))
+    app.run(debug=False, host='0.0.0.0', port=port)
